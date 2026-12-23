@@ -3,6 +3,7 @@ SHELL := /bin/sh
 DVWA_DIR ?= ./DVWA
 DVWA_REPO := https://github.com/digininja/DVWA.git
 COMPOSE_FILE := $(DVWA_DIR)/compose.yml
+LEVEL ?= easy
 
 .PHONY: help check clone up down reset logs status
 
@@ -32,7 +33,8 @@ clone:
 	fi
 
 up: check
-	@cd "$(DVWA_DIR)" && docker compose up -d
+	@echo "Starting DVWA with security level: $(LEVEL)"
+	@cd "$(DVWA_DIR)" && LEVEL="$(LEVEL)" docker compose -f compose.yml -f "$(CURDIR)/compose.level.yml" up -d
 	@echo "DVWA should be available at http://localhost:4280/setup.php"
 	@echo "Change security level at http://localhost:4280/security.php"
 

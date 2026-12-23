@@ -1,0 +1,4 @@
+services:
+  dvwa:
+    environment:
+      - DEFAULT_SECURITY_LEVEL=${LEVEL:-impossible}
