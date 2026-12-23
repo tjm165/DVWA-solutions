@@ -1,0 +1,8 @@
+{
+  "target_url": "http://localhost:4280/vulnerabilities/brute/",
+  "cookie": "PHPSESSID=26c5df72c3860d68ea9efaff26a8eb92; security=low",
+  "username": "admin",
+  "password_file": "passwords.txt",
+  "success_string": "Welcome to the password protected area",
+  "failure_string": "Username and/or password incorrect"
+}
