@@ -2,15 +2,13 @@ SHELL := /bin/sh
 
 DVWA_DIR ?= ./DVWA
 DVWA_REPO := https://github.com/digininja/DVWA.git
-SECURITY_LEVEL ?= low
 COMPOSE_FILE := $(DVWA_DIR)/compose.yml
-OVERRIDE_FILE := $(DVWA_DIR)/compose.override.yml
 
-.PHONY: help check clone configure-env up down reset logs status
+.PHONY: help check clone up down reset logs status
 
 help:
 	@echo "Targets:"
-	@echo "  make up      - Ensure DVWA dir exists, write security override, and start containers"
+	@echo "  make up      - Ensure DVWA dir exists, then start containers"
 	@echo "  make down    - Stop containers (keeps DB volume)"
 	@echo "  make reset   - Stop containers and remove DB volume"
 	@echo "  make logs    - Tail container logs"
@@ -33,12 +31,10 @@ clone:
 		echo "'$(DVWA_DIR)' already exists; skipping clone."; \
 	fi
 
-configure-env: check
-	@printf 'services:\n  dvwa:\n    environment:\n      - DB_SERVER=db\n      - DEFAULT_SECURITY_LEVEL=%s\n' "$(SECURITY_LEVEL)" > "$(OVERRIDE_FILE)"
-
-up: check configure-env
+up: check
 	@cd "$(DVWA_DIR)" && docker compose up -d
-	@echo "DVWA should be available at http://localhost:4280/setup.php (default level: $(SECURITY_LEVEL))"
+	@echo "DVWA should be available at http://localhost:4280/setup.php"
+	@echo "Change security level at http://localhost:4280/security.php"
 
 down:
 	@test -d "$(DVWA_DIR)" || { echo "Error: '$(DVWA_DIR)' does not exist." >&2; exit 1; }
